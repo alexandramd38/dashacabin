@@ -46,6 +46,7 @@ const ro = {
     ],
     discoverTitle: "Descoperă cabana",
     discoverText: "Dasha Cabin combină silueta modernă A-frame cu lemnul cald, ferestrele ample și priveliștea montană, creând un refugiu luminos, intim și aproape de natură.",
+    discoverCta: "Vezi cabana",
     discoverCards: [
       { title: "Exterior", text: "Siluetă A-frame, terasă și piscină infinity deschisă spre munți și pădure.", img: "/images/hero-cabin.jpg" },
       { title: "Interior", text: "Living primitor, bucătărie complet utilată, șemineu pe lemne și dormitoare gândite pentru relaxare.", img: "/images/cabin-interior-golden-hour.jpg" },
@@ -252,6 +253,7 @@ const en: typeof ro = {
     ],
     discoverTitle: "Discover the cabin",
     discoverText: "Dasha Cabin combines modern A-frame architecture with warm wood, wide windows and mountain views, creating a bright, private retreat close to nature.",
+    discoverCta: "View the cabin",
     discoverCards: [
       { title: "Exterior", text: "A-frame architecture, a terrace and an infinity pool opening toward mountains and forest.", img: "/images/hero-cabin.jpg" },
       { title: "Interior", text: "A welcoming living room, fully equipped kitchen, wood-burning fireplace and bedrooms designed for relaxation.", img: "/images/cabin-interior-golden-hour.jpg" },
