@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://dashacabin.example.com/ro/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/ro/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/ro/cabana/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/cabana/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/cabana/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/ro/galerie/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/galerie/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/galerie/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/ro/experiente/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/experiente/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/experiente/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/ro/rezervari/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/rezervari/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/rezervari/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/ro/poveste/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/poveste/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/poveste/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/ro/contact/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/contact/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/contact/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/ro/legal/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/legal/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/legal/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/en/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/en/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/en/cabana/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/cabana/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/cabana/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/en/galerie/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/galerie/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/galerie/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/en/experiente/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/experiente/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/experiente/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/en/rezervari/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/rezervari/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/rezervari/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/en/poveste/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/poveste/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/poveste/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/en/contact/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/contact/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/contact/" />
+</url>
+<url>
+<loc>https://dashacabin.example.com/en/legal/</loc>
+<xhtml:link rel="alternate" hreflang="ro" href="https://dashacabin.example.com/ro/legal/" />
+<xhtml:link rel="alternate" hreflang="en" href="https://dashacabin.example.com/en/legal/" />
+</url>
+</urlset>
