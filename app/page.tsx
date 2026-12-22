@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default async function RootPage() {
-  redirect("/ro/");
+  redirect(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/ro/`);
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import { getDict, type Lang } from "@/lib/content";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/asset";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const d = getDict(((await params).lang as Lang));
@@ -18,31 +19,36 @@ export default async function CabinPage({ params }: { params: Promise<{ lang: st
       <section className="bg-forest-dark pt-36 pb-16 text-center text-cream">
         <div className="container-x">
           <h1 className="font-serif text-5xl text-cream md:text-6xl">{c.title}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-cream/80">{c.intro}</p>
+          <div className="mx-auto mt-6 max-w-4xl space-y-5 text-lg leading-relaxed text-cream/85">
+            {c.intro.split("\n\n").map((paragraph) => (
+              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="section">
-        <div className="container-x grid items-start gap-10 md:grid-cols-2">
-          <Reveal>
-            <img src="/images/interior-living.jpg" alt="Inside the cabin — living room and wood stove" className="w-full rounded-2xl object-cover" />
-          </Reveal>
-          <div>
-            <Reveal>
-              <p className="kicker">{c.detailsTitle}</p>
-              <h2 className="mt-3 text-4xl">{c.detailsTitle}</h2>
-              <ul className="mt-6 list-disc space-y-2 pl-5 text-ink/80">
-                {c.details.map((x) => <li key={x}>{x}</li>)}
-              </ul>
+        <div className="container-x">
+          <div className="grid gap-10 md:grid-cols-2 md:items-stretch">
+            <Reveal className="md:h-full">
+              <img src={asset("/images/cabin-interior-golden-hour.jpg")} alt={lang === "ro" ? "Interiorul Dasha Cabin — living, scară și șemineu suspendat" : "Inside Dasha Cabin — living area, staircase and hanging fireplace"} className="w-full rounded-2xl object-cover md:h-full" />
             </Reveal>
-            <Reveal delay={0.15}>
-              <h2 className="mt-10 text-3xl">{c.capacityTitle}</h2>
-              <p className="mt-3 text-ink/80">
-                {site.capacity.guests} guests · {site.capacity.bedrooms} bedroom · {site.capacity.bathrooms} bath
-              </p>
-              <p className="mt-1 text-sm text-ink/60">{c.capacityNote}</p>
-            </Reveal>
+            <div className="flex flex-col justify-center">
+              <Reveal>
+                <h2 className="text-4xl">{c.detailsTitle}</h2>
+                <ul className="mt-6 list-disc space-y-2 pl-5 text-ink/80">
+                  {c.details.map((x) => <li key={x}>{x}</li>)}
+                </ul>
+              </Reveal>
+            </div>
           </div>
+          <Reveal delay={0.15} className="card mx-auto mt-10 max-w-xl text-center">
+            <h2 className="text-3xl">{c.capacityTitle}</h2>
+            <p className="mt-3 text-ink/80">
+              {site.capacity.guests} {lang === "ro" ? "persoane" : "guests"} · {site.capacity.bedrooms} {lang === "ro" ? "dormitoare" : "bedrooms"} · {site.capacity.bathrooms} {lang === "ro" ? "băi" : "bathrooms"}
+            </p>
+            <p className="mt-1 text-ink/80">{c.capacityNote}</p>
+          </Reveal>
         </div>
       </section>
 
@@ -63,8 +69,11 @@ export default async function CabinPage({ params }: { params: Promise<{ lang: st
           </div>
           <Reveal className="mt-12">
             <h2 className="text-3xl">{c.rulesTitle}</h2>
+            <p className="mt-4 text-ink/80">{c.rulesIntro}</p>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-ink/80">
-              {c.rules.map((r) => <li key={r}>{r}</li>)}
+              {c.rules.map((r) => (
+                <li key={`${r.label}-${r.text}`}>{r.label ? <strong>{r.label}</strong> : null}{r.label ? " " : ""}{r.text}</li>
+              ))}
             </ul>
           </Reveal>
         </div>

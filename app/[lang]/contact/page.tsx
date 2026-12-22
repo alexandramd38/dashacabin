@@ -14,13 +14,13 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   const c = d.contact;
   return (
     <>
-      <section className="bg-forest-dark pt-36 pb-16 text-center text-cream">
+      <section className="bg-forest-dark pt-36 pb-6 text-center text-cream">
         <div className="container-x">
           <h1 className="font-serif text-5xl text-cream md:text-6xl">{c.title}</h1>
           <p className="mx-auto mt-4 max-w-2xl text-cream/80">{c.intro}</p>
         </div>
       </section>
-      <section className="section">
+      <section className="section !pt-0">
         <div className="container-x grid gap-12 md:grid-cols-2">
           <Reveal>
             <form action={site.formspree} method="POST" className="card grid gap-4">
@@ -53,6 +53,10 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
               <div>
                 <dt className="kicker">{c.locationLabel}</dt>
                 <dd className="mt-1 text-lg">{site.locality[lang]}</dd>
+              </div>
+              <div>
+                <dt className="kicker">Instagram</dt>
+                <dd className="mt-1"><a href={site.instagramUrl} target="_blank" rel="noopener" className="text-lg hover:text-gold">@dasha.cabin</a></dd>
               </div>
             </dl>
             <iframe className="mt-8 h-64 w-full rounded-2xl border-0" src={site.mapsEmbed} title="Google Maps — Dasha Cabin" loading="lazy" />

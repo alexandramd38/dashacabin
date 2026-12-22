@@ -15,24 +15,26 @@ export default async function ExperiencesPage({ params }: { params: Promise<{ la
 
   return (
     <>
-      <section className="bg-forest-dark pt-36 pb-16 text-center text-cream">
+      <section className="bg-forest-dark pt-36 pb-6 text-center text-cream">
         <div className="container-x">
           <h1 className="font-serif text-5xl text-cream md:text-6xl">{e.title}</h1>
           <p className="mx-auto mt-4 max-w-2xl text-cream/80">{e.intro}</p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container-x grid gap-6 sm:grid-cols-2">
-          {e.cards.map((c, i) => (
-            <Reveal key={c.title} delay={i * 0.1} className={i % 2 === 1 ? "md:mt-10" : ""}>
-              <div className="overflow-hidden rounded-2xl">
-                <img src={c.img} alt={c.title} loading="lazy" className="h-72 w-full object-cover" />
-              </div>
-              <h3 className="mt-4 text-2xl">{c.title}</h3>
-              <p className="mt-1 text-sm text-ink/70">{c.text}</p>
-            </Reveal>
-          ))}
+      <section className="section !pt-0">
+        <div className="container-x">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {e.cards.map((c, i) => (
+              <Reveal key={c.title} delay={i * 0.08} className="card h-full">
+                <h3 className="text-2xl">{c.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink/70">{c.text}</p>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.2} className="card mx-auto mt-10 max-w-4xl text-center">
+            <p className="font-serif text-2xl leading-relaxed text-ink/85">{e.outro}</p>
+          </Reveal>
         </div>
       </section>
 
@@ -44,8 +46,6 @@ export default async function ExperiencesPage({ params }: { params: Promise<{ la
             <iframe className="mt-5 h-80 w-full rounded-2xl border-0" src={site.mapsEmbed} title="Google Maps — Dasha Cabin" loading="lazy" />
             <p className="mt-2 text-sm text-ink/60">
               <a href={site.mapsUrl} target="_blank" rel="noopener" className="underline hover:text-gold">Google Maps</a>
-              {" · "}
-              {e.mapNote}
             </p>
           </Reveal>
           <Reveal delay={0.15}>

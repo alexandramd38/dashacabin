@@ -13,18 +13,18 @@ export default async function BookingPage({ params }: { params: Promise<{ lang: 
   const lang = ((await params).lang as Lang) as Lang;
   const d = getDict(lang);
   const b = d.booking;
-  const lei = (n: number) => `${n.toLocaleString("ro-RO")} lei`;
+  const lei = (n: number) => `${n.toLocaleString(lang === "ro" ? "ro-RO" : "en-GB")} lei`;
 
   return (
     <>
-      <section className="bg-forest-dark pt-36 pb-16 text-center text-cream">
+      <section className="bg-forest-dark pt-36 pb-6 text-center text-cream">
         <div className="container-x">
           <h1 className="font-serif text-5xl text-cream md:text-6xl">{b.title}</h1>
           <p className="mx-auto mt-4 max-w-2xl text-cream/80">{b.intro}</p>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section !pt-0">
         <div className="container-x">
           <Reveal>
             <h2 className="text-4xl">{b.ratesTitle}</h2>
@@ -43,14 +43,13 @@ export default async function BookingPage({ params }: { params: Promise<{ lang: 
                     <tr key={r.season.en} className="border-t border-cream/10">
                       <td className="px-5 py-3">{r.season[lang]}</td>
                       <td className="px-5 py-3">{lei(r.night)}</td>
-                      <td className="px-5 py-3">{lei(r.week)}</td>
+                      <td className="px-5 py-3">{r.week ? lei(r.week) : "—"}</td>
                       <td className="px-5 py-3">{r.minStay} {b.nights}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-sm text-ink/60">{b.feeNote}</p>
           </Reveal>
         </div>
       </section>

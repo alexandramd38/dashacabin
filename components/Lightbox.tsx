@@ -5,7 +5,7 @@ export default function Lightbox({
   images,
   closeLabel,
 }: {
-  images: { img: string; caption: string }[];
+  images: { img: string; alt: string }[];
   closeLabel: string;
 }) {
   const [active, setActive] = useState<number | null>(null);
@@ -24,18 +24,17 @@ export default function Lightbox({
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={images.length === 1 ? "grid grid-cols-1 gap-5 sm:grid-cols-2" : images.length === 4 ? "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2" : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"}>
         {images.map((it, i) => (
           <figure key={it.img + i} className="group cursor-pointer" onClick={() => setActive(i)}>
             <div className="overflow-hidden rounded-2xl">
               <img
                 src={it.img}
-                alt={it.caption}
+                alt={it.alt}
                 loading="lazy"
-                className="h-64 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className={`${images.length === 1 ? "h-80" : "h-64"} w-full object-cover transition-transform duration-500 group-hover:scale-105`}
               />
             </div>
-            <figcaption className="pt-2 text-sm text-ink/60">{it.caption}</figcaption>
           </figure>
         ))}
       </div>
@@ -56,7 +55,7 @@ export default function Lightbox({
           </button>
           <img
             src={images[active].img}
-            alt={images[active].caption}
+            alt={images[active].alt}
             className="max-h-[85vh] max-w-[92vw] rounded-xl object-contain"
           />
         </div>

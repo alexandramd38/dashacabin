@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getDict, langs, type Lang } from "@/lib/content";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/asset";
 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-cormorant" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -31,9 +32,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       siteName: site.name,
       locale: d.locale,
       type: "website",
-      images: [{ url: "/images/hero-cabin.jpg", alt: site.name }],
+      images: [{ url: asset("/images/hero-cabin.jpg"), alt: site.name }],
     },
-    icons: { icon: "/images/logo.png" },
+    icons: { icon: asset("/images/logo.png") },
   };
 }
 
@@ -59,7 +60,7 @@ export default async function LangLayout({
     },
     geo: { "@type": "GeoCoordinates", latitude: site.coords.lat, longitude: site.coords.lng },
     url: `https://${site.domain}/${lang}/`,
-    image: [`https://${site.domain}/images/hero-cabin.jpg`],
+    image: [`https://${site.domain}${asset("/images/hero-cabin.jpg")}`],
     petsAllowed: site.pets,
   };
   return (

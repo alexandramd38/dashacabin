@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import Lightbox from "@/components/Lightbox";
 import { getDict, type Lang } from "@/lib/content";
+import { asset } from "@/lib/asset";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const d = getDict(((await params).lang as Lang));
@@ -20,9 +21,14 @@ export default async function GalleryPage({ params }: { params: Promise<{ lang: 
       </section>
       <section className="section">
         <div className="container-x">
-          <Reveal>
-            <Lightbox images={d.gallery.items} closeLabel={d.lightbox.close} />
-          </Reveal>
+          {d.gallery.sections.map((section, index) => (
+            <Reveal key={section.title} className={index === 0 ? "" : "mt-14"}>
+              <h2 className="text-3xl">{section.title}</h2>
+              <div className="mt-6">
+                <Lightbox images={section.images.map((img) => ({ img: asset(img), alt: section.title }))} closeLabel={d.lightbox.close} />
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
     </>

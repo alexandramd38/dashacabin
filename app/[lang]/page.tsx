@@ -2,6 +2,17 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { getDict, routes, type Lang } from "@/lib/content";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/asset";
+
+function renderEmphasis(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={index} className="font-semibold text-ink">{part.slice(2, -2)}</strong>
+    ) : (
+      <span key={index}>{part}</span>
+    ),
+  );
+}
 
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const lang = ((await params).lang as Lang) as Lang;
@@ -13,9 +24,9 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       {/* Hero */}
       <section className="relative flex min-h-svh items-center justify-center text-center">
         <div className="absolute inset-0 overflow-hidden bg-forest-dark">
-          <img src="/images/hero-cabin.jpg" alt="" aria-hidden="true" className="h-full w-full scale-110 object-cover opacity-40 blur-2xl" />
+          <img src={asset("/images/hero-cabin.jpg")} alt="" aria-hidden="true" className="h-full w-full scale-110 object-cover opacity-40 blur-2xl" />
         </div>
-        <img src="/images/hero-cabin.jpg" alt="Dasha Cabin A-frame cabin at sunset among pine trees" className="absolute inset-0 mx-auto h-full object-contain" />
+        <img src={asset("/images/hero-cabin.jpg")} alt={lang === "ro" ? "Cabana A-frame Dasha Cabin la apus, printre brazi" : "Dasha Cabin A-frame cabin at sunset among pine trees"} className="absolute inset-0 mx-auto h-full object-contain" />
         <div className="absolute inset-0 bg-forest-dark/30" />
         <div className="container-x relative z-10 py-24 text-cream">
           <Reveal>
@@ -39,9 +50,12 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <section className="section">
         <div className="container-x max-w-3xl text-center">
           <Reveal>
-            <p className="kicker">{h.experienceTitle}</p>
-            <h2 className="mt-3 text-4xl md:text-5xl">{h.experienceTitle}</h2>
-            <p className="lead mt-6">{h.experienceText}</p>
+            <h2 className="text-4xl md:text-5xl">{h.experienceTitle}</h2>
+            <div className="mx-auto mt-6 max-w-3xl space-y-4 text-left text-base leading-relaxed text-ink/75">
+              {h.experienceText.split("\n\n").map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{renderEmphasis(paragraph)}</p>
+              ))}
+            </div>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {h.points.map((p, i) => (
@@ -58,8 +72,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <section className="section bg-cream-dark/60">
         <div className="container-x">
           <Reveal className="max-w-2xl">
-            <p className="kicker">{h.discoverTitle}</p>
-            <h2 className="mt-3 text-4xl md:text-5xl">{h.discoverTitle}</h2>
+            <h2 className="text-4xl md:text-5xl">{h.discoverTitle}</h2>
             <p className="lead mt-4">{h.discoverText}</p>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -67,7 +80,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               <Reveal key={c.title} delay={i * 0.12} className={i === 1 ? "md:mt-12" : ""}>
                 <Link href={`/${lang}/${routes.gallery}`} className="group block">
                   <div className="overflow-hidden rounded-2xl">
-                    <img src={c.img} alt={c.title} className="h-80 w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img src={asset(c.img)} alt={c.title} className="h-80 w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <h3 className="mt-4 text-2xl">{c.title}</h3>
                   <p className="mt-1 text-sm text-ink/70">{c.text}</p>
@@ -78,27 +91,11 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         </div>
       </section>
 
-      {/* Dasha story teaser */}
-      <section className="section">
-        <div className="container-x grid items-center gap-10 md:grid-cols-2">
-          <Reveal>
-            <img src="/images/logo.png" alt="Dasha, the little white dog, in front of the A-frame cabin" className="mx-auto w-full max-w-md rounded-3xl" />
-          </Reveal>
-          <Reveal delay={0.15}>
-            <p className="kicker">{h.storyTeaser.kicker}</p>
-            <h2 className="mt-3 text-4xl md:text-5xl">{d.nav.story}</h2>
-            <p className="lead mt-4">{h.storyTeaser.text}</p>
-            <Link href={`/${lang}/${routes.story}`} className="btn-dark mt-6">{h.storyTeaser.cta}</Link>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Location teaser */}
       <section className="section bg-forest text-cream">
         <div className="container-x grid items-center gap-10 md:grid-cols-2">
           <Reveal>
-            <p className="kicker">{h.locationTeaser.title}</p>
-            <h2 className="mt-3 font-serif text-4xl text-cream md:text-5xl">{h.locationTeaser.title}</h2>
+            <h2 className="font-serif text-4xl text-cream md:text-5xl">{h.locationTeaser.title}</h2>
             <p className="mt-4 text-lg text-cream/80">{h.locationTeaser.text}</p>
             <Link href={`/${lang}/${routes.experiences}`} className="btn-primary mt-6">{h.locationTeaser.cta}</Link>
           </Reveal>
@@ -117,8 +114,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <section className="section">
         <div className="container-x max-w-3xl text-center">
           <Reveal>
-            <p className="kicker">{h.reviews.title}</p>
-            <h2 className="mt-3 text-4xl md:text-5xl">{h.reviews.title}</h2>
+            <h2 className="text-4xl md:text-5xl">{h.reviews.title}</h2>
             <p className="mt-6 text-ink/60">{h.reviews.placeholder}</p>
           </Reveal>
         </div>

@@ -5,6 +5,28 @@ import { usePathname } from "next/navigation";
 import type { Dict, Lang } from "@/lib/content";
 import { routes } from "@/lib/content";
 import { site } from "@/lib/site";
+import { asset } from "@/lib/asset";
+
+function LanguageFlag({ lang }: { lang: Lang }) {
+  if (lang === "en") {
+    return (
+      <svg viewBox="0 0 60 30" className="h-3.5 w-5 rounded-[2px] ring-1 ring-white/20" aria-hidden="true">
+        <rect width="60" height="30" fill="#012169" />
+        <path d="M0 0L60 30M60 0L0 30" stroke="#fff" strokeWidth="6" />
+        <path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" strokeWidth="2" />
+        <path d="M30 0V30M0 15H60" stroke="#fff" strokeWidth="10" />
+        <path d="M30 0V30M0 15H60" stroke="#c8102e" strokeWidth="6" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 16" className="h-3.5 w-5 rounded-[2px] ring-1 ring-white/20" aria-hidden="true">
+      <rect width="8" height="16" fill="#002b7f" />
+      <rect x="8" width="8" height="16" fill="#fcd116" />
+      <rect x="16" width="8" height="16" fill="#ce1126" />
+    </svg>
+  );
+}
 
 export default function Header({ lang, d }: { lang: Lang; d: Dict }) {
   const [open, setOpen] = useState(false);
@@ -37,13 +59,13 @@ export default function Header({ lang, d }: { lang: Lang; d: Dict }) {
     >
       <div className="container-x flex items-center justify-between py-3">
         <Link href={`/${lang}`} className="flex items-center gap-3 text-cream" onClick={() => setOpen(false)}>
-          <img src="/images/logo.png" alt="Dasha Cabin logo" className="h-11 w-11 rounded-full bg-white p-0.5 object-cover" />
+          <img src={asset("/images/logo.png")} alt="Dasha Cabin logo" className="h-11 w-11 rounded-full bg-white p-0.5 object-cover" />
           <span className="font-serif text-2xl tracking-wide">
             Dasha <span className="text-gold">Cabin</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label={lang === "ro" ? "Navigare principală" : "Main navigation"}>
           {links.map((l) => (
             <Link
               key={l.href}
@@ -59,15 +81,20 @@ export default function Header({ lang, d }: { lang: Lang; d: Dict }) {
           <Link href={`/${lang}/${routes.booking}`} className="btn-primary">
             {d.nav.cta}
           </Link>
-          <Link href={langPath} className="text-xs uppercase tracking-widest2 text-cream/70 hover:text-gold">
-            {d.langSwitch}
+          <Link
+            href={langPath}
+            aria-label={other === "en" ? "Switch to English" : "Schimbă în română"}
+            className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-cream/70 hover:text-gold"
+          >
+            <LanguageFlag lang={other} />
+            <span>{other === "en" ? "EN" : "RO"}</span>
           </Link>
         </nav>
 
         <button
           className="rounded-md border border-cream/40 px-3 py-2 text-cream lg:hidden"
           aria-expanded={open}
-          aria-label="Toggle menu"
+          aria-label={lang === "ro" ? "Comută meniul" : "Toggle menu"}
           onClick={() => setOpen(!open)}
         >
           {open ? "✕" : "☰"}
@@ -75,7 +102,7 @@ export default function Header({ lang, d }: { lang: Lang; d: Dict }) {
       </div>
 
       {open && (
-        <nav className="border-t border-cream/10 bg-forest-dark/95 px-5 pb-5 lg:hidden" aria-label="Mobile">
+        <nav className="border-t border-cream/10 bg-forest-dark/95 px-5 pb-5 lg:hidden" aria-label={lang === "ro" ? "Navigare mobilă" : "Mobile navigation"}>
           {links.map((l) => (
             <Link
               key={l.href}
@@ -90,8 +117,13 @@ export default function Header({ lang, d }: { lang: Lang; d: Dict }) {
             <Link href={`/${lang}/${routes.booking}`} className="btn-primary" onClick={() => setOpen(false)}>
               {d.nav.cta}
             </Link>
-            <Link href={langPath} className="text-xs uppercase tracking-widest2 text-cream/70">
-              {d.langSwitch}
+            <Link
+              href={langPath}
+              aria-label={other === "en" ? "Switch to English" : "Schimbă în română"}
+              className="flex items-center gap-1.5 text-xs uppercase tracking-widest text-cream/70"
+            >
+              <span aria-hidden="true">{other === "en" ? "🇬🇧" : "🇷🇴"}</span>
+              <span>{other === "en" ? "EN" : "RO"}</span>
             </Link>
           </div>
         </nav>
