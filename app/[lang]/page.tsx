@@ -74,7 +74,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           <Reveal className="max-w-2xl">
             <h2 className="text-4xl md:text-5xl">{h.discoverTitle}</h2>
             <p className="lead mt-4">{h.discoverText}</p>
-            <Link href={`/${lang}/${routes.cabin}`} className="btn-primary mt-6">{h.discoverCta}</Link>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {h.discoverCards.map((c, i) => (
@@ -88,6 +87,9 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                 </Link>
               </Reveal>
             ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Link href={`/${lang}/${routes.cabin}`} className="btn-primary">{h.discoverCta}</Link>
           </div>
         </div>
       </section>
