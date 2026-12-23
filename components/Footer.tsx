@@ -19,9 +19,7 @@ export default function Footer({ lang, d }: { lang: Lang; d: Dict }) {
         </div>
         <div className="text-sm">
           <p className="kicker mb-3">Contact</p>
-          <p>
-            <a href={`mailto:${site.email}`} className="hover:text-gold">{site.email}</a>
-          </p>
+          <p>{site.emailPending[lang]}</p>
           <p>{site.phone}</p>
           <p className="mt-2">{site.locality[lang]}</p>
         </div>

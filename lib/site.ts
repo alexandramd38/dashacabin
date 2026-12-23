@@ -3,7 +3,11 @@ export const site = {
   name: "Dasha Cabin",
   domain: "dashacabin.example.com", // [PLACEHOLDER] replace with real domain
   email: "contact@dashacabin.example", // [PLACEHOLDER]
-  phone: "+40 700 000 000", // [PLACEHOLDER]
+  emailPending: {
+    ro: "Adresa de email va fi adăugată în momentul deschiderii.",
+    en: "The email address will be added when the cabin opens.",
+  },
+  phone: "+40 700 000 XXX",
   whatsapp: "40700000000", // [PLACEHOLDER] WhatsApp number, digits only
   mapsUrl: "https://maps.app.goo.gl/rkHRhfY4Z6up1UXcA",
   instagramUrl: "https://www.instagram.com/dasha.cabin",

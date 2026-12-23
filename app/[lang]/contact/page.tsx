@@ -44,11 +44,11 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
             <dl className="mt-6 space-y-5">
               <div>
                 <dt className="kicker">{c.emailLabel}</dt>
-                <dd className="mt-1"><a href={`mailto:${site.email}`} className="text-lg hover:text-gold">{site.email}</a></dd>
+                <dd className="mt-1 text-lg">{site.emailPending[lang]}</dd>
               </div>
               <div>
                 <dt className="kicker">{c.phoneLabel}</dt>
-                <dd className="mt-1"><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-lg hover:text-gold">{site.phone}</a></dd>
+                <dd className="mt-1 text-lg">{site.phone}</dd>
               </div>
               <div>
                 <dt className="kicker">{c.locationLabel}</dt>
