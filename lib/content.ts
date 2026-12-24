@@ -112,8 +112,8 @@ const ro = {
     intro: "O privire în interiorul cabanei și spre peisajul din jur. Apasă pe orice fotografie pentru a o mări.",
     sections: [
       { title: "Exterior", images: ["/images/hero-cabin.jpg"] },
-      { title: "Spații comune", images: ["/images/cabin-interior-golden-hour.jpg", "/images/gallery-living-exterior.jpg", "/images/gallery-upstairs-landing.jpg"] },
-      { title: "Dormitorul cu duș", images: ["/images/gallery-upstairs-bedroom-retreat.jpg", "/images/gallery-upstairs-bedroom-glass.jpg", "/images/gallery-upstairs-bathroom-vanity.jpg", "/images/gallery-upstairs-bathroom-shower.jpg"] },
+      { title: "Spații comune", images: ["/images/cabin-interior-golden-hour.jpg", "/images/gallery-living-exterior.jpg"] },
+      { title: "Dormitorul cu duș", images: ["/images/gallery-upstairs-landing.jpg", "/images/gallery-upstairs-bedroom-retreat.jpg", "/images/gallery-upstairs-bedroom-glass.jpg", "/images/gallery-upstairs-bathroom-vanity.jpg", "/images/gallery-upstairs-bathroom-shower.jpg"] },
       { title: "Dormitorul cu cadă", images: ["/images/gallery-bathtub-bedroom-retreat.jpg", "/images/gallery-bathtub-bathroom-vanity.jpg", "/images/gallery-bathtub-bathroom-shower.jpg", "/images/gallery-bathtub-bedroom.jpg"] },
     ]
   },
@@ -319,8 +319,8 @@ const en: typeof ro = {
     intro: "A look inside the cabin and toward the surrounding landscape. Click any photo to enlarge.",
     sections: [
       { title: "Exterior", images: ["/images/hero-cabin.jpg"] },
-      { title: "Shared spaces", images: ["/images/cabin-interior-golden-hour.jpg", "/images/gallery-living-exterior.jpg", "/images/gallery-upstairs-landing.jpg"] },
-      { title: "Bedroom with shower", images: ["/images/gallery-upstairs-bedroom-retreat.jpg", "/images/gallery-upstairs-bedroom-glass.jpg", "/images/gallery-upstairs-bathroom-vanity.jpg", "/images/gallery-upstairs-bathroom-shower.jpg"] },
+      { title: "Shared spaces", images: ["/images/cabin-interior-golden-hour.jpg", "/images/gallery-living-exterior.jpg"] },
+      { title: "Bedroom with shower", images: ["/images/gallery-upstairs-landing.jpg", "/images/gallery-upstairs-bedroom-retreat.jpg", "/images/gallery-upstairs-bedroom-glass.jpg", "/images/gallery-upstairs-bathroom-vanity.jpg", "/images/gallery-upstairs-bathroom-shower.jpg"] },
       { title: "Bedroom with bathtub", images: ["/images/gallery-bathtub-bedroom-retreat.jpg", "/images/gallery-bathtub-bathroom-vanity.jpg", "/images/gallery-bathtub-bathroom-shower.jpg", "/images/gallery-bathtub-bedroom.jpg"] },
     ]
   },
